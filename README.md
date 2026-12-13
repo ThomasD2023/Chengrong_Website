@@ -10,6 +10,7 @@ public/          网站文件（部署时只发布这个目录）
   img/           页面照片（WebP 格式）
   logo.svg       页头、页脚使用的标志
   favicon.ico    浏览器标签页图标
+wrangler.jsonc   Cloudflare 部署配置（指定发布 public/ 目录）
 brand/           标志源文件（不随网站发布）
   logo.svg / logo.png               彩色横版
   logo-white.svg / logo-white.png   反白版，用于深色背景
@@ -18,17 +19,14 @@ brand/           标志源文件（不随网站发布）
 
 标志中的文字已转为矢量路径，SVG 文件可无损放大，适合印刷；PNG 为透明背景。
 
-## 部署（Cloudflare Pages）
+## 部署（Cloudflare Workers）
 
-网站部署在境外，不需要 ICP 备案。
+网站部署在境外，不需要 ICP 备案。根目录的 `wrangler.jsonc` 已配置为只发布 `public/` 目录。
 
-1. 登录 Cloudflare 控制台，依次进入 Workers & Pages → 创建（Create）→ Pages → 连接到 Git（Connect to Git），选择本仓库。
-2. 构建设置：
-   - 框架预设（Framework preset）：None
-   - 构建命令（Build command）：留空
-   - 构建输出目录（Build output directory）：`public`
-3. 保存并部署。之后每次推送到 `main` 分支，网站会自动更新。
-4. 在项目的 Custom domains 中绑定公司自己的域名（例如 `www.公司域名`）。Cloudflare 自带的 `*.pages.dev` 地址在中国大陆访问不稳定，对外请使用自己的域名。
+1. 登录 Cloudflare 控制台，依次进入 Workers & Pages → 创建应用（Create application）→ 导入 GitHub 仓库，选择本仓库。
+2. 项目名（Project name）填 `chengrong-website`，必须与 `wrangler.jsonc` 中的 `name` 一致。构建命令（Build command）留空，部署命令（Deploy command）保留默认的 `npx wrangler deploy`。
+3. 点击 Deploy。之后每次推送到 `main` 分支，网站会自动更新。
+4. 在项目的设置（Settings）→ 域名和路由（Domains & Routes）中添加自定义域名（Custom domain）。这个域名需要使用 Cloudflare 的 DNS：在域名注册商处把 DNS 服务器改成 Cloudflare 提供的地址。Cloudflare 自带的 `*.workers.dev` 地址在中国大陆访问不稳定，对外请使用自己的域名。
 
 如果以后迁移到中国大陆的服务器，需要先完成 ICP 备案，并在页脚加上备案号。
 

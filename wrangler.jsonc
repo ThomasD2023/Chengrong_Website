@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers 静态网站配置：只发布 public/ 目录
+  "name": "chengrong-website",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
